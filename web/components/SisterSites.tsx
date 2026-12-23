@@ -1,6 +1,7 @@
 /**
  * Cross-site strip linking the 0 Series sites, plus a MarketMover cross-promo
- * in the same strip. The bar also lives on the sister projects.
+ * and a link to Daniel Tomaro's portfolio. The bar also lives on the sister
+ * projects.
  */
 const SITES = [
   { key: "afl", label: "AFL 23-0", href: "https://afl23-0.com" },
@@ -16,10 +17,11 @@ const SITES = [
 const MARK = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/marketmover-mark.png`;
 const MARKETMOVER_HREF =
   "https://www.marketmover.net?utm_source=nrl24-0&utm_medium=sister_bar&utm_campaign=crosspromo";
+const PORTFOLIO_HREF = "https://danieltomaro.com";
 
 export default function SisterSites({ active }: { active: "afl" | "nrl" | "football" }) {
   return (
-    <div className="sister-bar" role="navigation" aria-label="Sister sites">
+    <div className="sister-bar" role="navigation" aria-label="Sister sites and related links">
       <span style={{ color: "var(--muted)", marginRight: 2, fontWeight: 700, fontSize: ".7rem" }}>
         THE 0 SERIES ·
       </span>
@@ -34,6 +36,15 @@ export default function SisterSites({ active }: { active: "afl" | "nrl" | "footb
       <a className="sister-link sister-promo" href={MARKETMOVER_HREF}>
         <img src={MARK} alt="" width={14} height={14} />
         MarketMover
+      </a>
+      <span aria-hidden="true" style={{ color: "var(--muted)", padding: "0 2px" }}>·</span>
+      <a
+        className="sister-link"
+        href={PORTFOLIO_HREF}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Daniel Tomaro
       </a>
     </div>
   );
